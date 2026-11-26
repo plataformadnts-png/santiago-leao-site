@@ -128,7 +128,7 @@ h2 em,h1 em{font-style:normal;color:var(--red)}
 /* frase que acende */
 .statement{min-height:100svh;display:flex;align-items:center;background:radial-gradient(80% 60% at 50% 50%,#2a0907,#0e0706 70%)}
 .statement .wrap{width:100%}
-.statement p.big{font:900 clamp(46px,8.2vw,124px)/.95 var(--d);text-transform:uppercase;max-width:11em}
+.statement p.phrase{font:900 clamp(46px,8.2vw,124px)/.95 var(--d);text-transform:uppercase;max-width:11em}
 .statement .w{opacity:.2}
 .statement .w.r{color:var(--red)}
 .statement .sub{color:#ece3d8}
@@ -338,7 +338,7 @@ footer{padding:40px 0 120px;color:var(--muted);font-size:14px;text-align:center}
 
 <section class="statement" id="statement">
  <div class="wrap">
-  <p class="big" data-words>Não é falta de esforço. É falta de <span class="r">direção.</span></p>
+  <p class="phrase" data-words>Não é falta de esforço. É falta de <span class="r">direção.</span></p>
   <p class="sub">Treino mole, sem método e no conforto dá resultado mole. O shape não é construído no conforto.</p>
   <div class="cta-row"><a class="btn magnetic" data-cta href="#oferta">Quero direção</a></div>
  </div>
@@ -699,7 +699,7 @@ footer{padding:40px 0 120px;color:var(--muted);font-size:14px;text-align:center}
    gsap.to(words, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top top', end: '+=120%', scrub: true, pin: true } });
   });
   mm.add('(max-width: 900px)', () => {
-   gsap.to(words, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.statement .big', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+   gsap.to(words, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.statement .phrase', start: 'top 80%', end: 'bottom 45%', scrub: true } });
   });
 
   /* galeria horizontal fixa no desktop */
