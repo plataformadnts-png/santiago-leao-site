@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0706">
+<meta name="description" content="Treino Anti Nutella, o Método Bruto de 4 semanas do Santiago Leão. Chega de treino fofo: treino raiz, método e acompanhamento.">
+<meta property="og:title" content="Treino Anti Nutella · Santiago Leão">
+<meta property="og:description" content="Chega de treininho de ursinho carinhoso. O Método Bruto de 4 semanas do Santiago Leão.">
+<meta property="og:image" content="https://santiagoleao.pages.dev/assets/og.jpg">
+<title>Treino Anti Nutella | Santiago Leão</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;0,900;1,900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.webp">
+<style>
+/* VOICE: o Leão falando direto, bem-humorado e sem dó; frases curtas, venda sem enrolação.
+   IDEA: a entrada da caverna: fogo, ouro e a moeda do Leão girando como um troféu.
+   PICTURE: o Santiago com o leão guerreiro em tela cheia no herói, a moeda 3D do logo e os antes e depois reais.
+   COLOUR and TYPE: preto de caverna, vermelho-sangue de ação, ouro só na moeda e no preço; Barlow Condensed gigante, Barlow no texto.
+   LAYOUT: herói cinematográfico, faixa corrida, ferida, frase que acende no scroll, galeria horizontal, DMs, oferta, Santiago, dúvidas, final. CTA em todas. */
+:root{color-scheme:dark;--bg:#0e0706;--panel:#1b0b09;--ink:#f6f1e9;--muted:#c3b4a7;--red:#e0231f;--red2:#b8100d;--gold:#ecbb5f;--gold2:#a8701c;--line:#ffffff1a;--d:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+img,video,canvas{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:var(--d);font-weight:900;line-height:.92;margin:0;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(44px,7.4vw,96px)}
+h2 em,h1 em{font-style:normal;color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(72px,10vw,140px) 0;position:relative}
+.sub{margin-top:18px;max-width:36em;font-size:clamp(17px,1.6vw,20px);color:var(--muted)}
+
+/* botões */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:16px 30px;border:0;border-radius:8px;background:var(--red);color:#fff;font:800 22px/1 var(--d);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;box-shadow:0 14px 40px -10px #e0231f99;transition:transform .5s var(--ease),background-color .2s,box-shadow .3s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover::before{transform:translateX(120%)}
+.btn:hover{background:var(--red2)}
+.btn:not(:disabled):active{scale:.96}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.dark{background:#0e0706;box-shadow:none}
+.btn.dark:hover{background:#000}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.cta-row{margin-top:clamp(32px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.cta-row small{color:var(--muted);font-size:15px}
+.cta-row small b{color:var(--gold)}
+
+/* barra de progresso */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:50;background:linear-gradient(90deg,var(--red),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
+
+/* topo */
+.top{position:fixed;inset:0 0 auto;z-index:40;transition:background-color .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:#0e0706d9;backdrop-filter:blur(12px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:900 21px/1 var(--d);text-transform:uppercase}
+.brand small{display:block;color:var(--muted);font:600 13px/1.25 Barlow,sans-serif;text-transform:none}
+.top .btn{min-height:46px;padding:10px 20px;font-size:18px;box-shadow:none}
+
+/* moeda 3D */
+.coin{--s:280px;--t:calc(var(--s)*.085);width:var(--s);height:var(--s);perspective:calc(var(--s)*4);flex:none}
+.coin .spin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,0deg))}
+.coin .face,.coin .rim{position:absolute;inset:0;border-radius:50%}
+.coin .front{background:url(assets/coin.webp) center/100% no-repeat;transform:translateZ(calc(var(--t)/2));backface-visibility:hidden}
+.coin .front::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(calc(var(--ry,0deg) + 120deg),transparent 35%,#ffffff70 50%,transparent 65%);mix-blend-mode:overlay}
+.coin .back{transform:rotateY(180deg) translateZ(calc(var(--t)/2));backface-visibility:hidden;background:radial-gradient(circle at 35% 30%,#ffe3a0,var(--gold) 38%,var(--gold2) 72%,#5e3a08);display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 calc(var(--s)*.035) #7a4b0c,inset 0 0 0 calc(var(--s)*.05) #f6cf7f}
+.coin .back span{font:900 calc(var(--s)*.15)/.9 var(--d);color:#4a2b05;text-transform:uppercase;text-shadow:0 1px 0 #ffe7ad}
+.coin .back small{display:block;font:800 calc(var(--s)*.06)/1.2 var(--d);letter-spacing:.08em;margin-top:6%}
+.coin .rim{background:linear-gradient(90deg,#5e3a08,#d79b37 30%,#ffe3a0 50%,#c98a2a 70%,#5e3a08);transform:translateZ(var(--z));inset:1.5%}
+.coin-glow{position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,#ecbb5f55,transparent 60%);filter:blur(10px);z-index:-1;pointer-events:none}
+.coin.mini{--s:46px}
+.coin.mini .back span{font-size:9px}.coin.mini .back small{display:none}
+
+/* herói */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#0e0706}
+.hero-img{position:absolute;inset:0 0 0 auto;width:min(62vw,980px);will-change:transform}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0706 0%,#0e0706cc 18%,transparent 52%),linear-gradient(0deg,#0e0706 2%,transparent 35%),radial-gradient(70% 60% at 70% 40%,transparent 40%,#0e070699)}
+.embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.hero .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:110px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid #ecbb5f55;border-radius:99px;color:var(--gold);font:700 15px/1 Barlow,sans-serif;background:#0e070699;backdrop-filter:blur(6px)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #e0231f33;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #e0231f00}}
+.hero h1{font-size:clamp(58px,10.4vw,156px);margin-top:22px;line-height:.86}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:block}
+.hero .lead{margin-top:24px;max-width:31em;font-size:clamp(18px,1.7vw,21px);color:#ece3d8}
+.hero .lead b{color:#fff}
+.proof{margin-top:30px;display:flex;align-items:center;gap:14px}
+.faces{display:flex}
+.faces img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-left:-12px}
+.faces img:first-child{margin-left:0}
+.proof p{font-size:15px;color:var(--muted);line-height:1.35}
+.proof b{color:var(--ink);font-size:17px}
+.hero-coin{position:relative;margin-bottom:10px}
+.scroll-cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border:2px solid #ffffff55;border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:cue 1.6s var(--ease) infinite}
+@keyframes cue{to{transform:translateY(14px);opacity:0}}
+
+/* faixa corrida */
+.ticker{background:var(--red);overflow:hidden;padding:16px 0;transform:rotate(-1.5deg) scale(1.03);margin:-10px 0;position:relative;z-index:2;box-shadow:0 20px 40px #0008}
+.ticker .row{display:flex;width:max-content;will-change:transform}
+.ticker span{font:900 clamp(26px,3.4vw,40px)/1 var(--d);text-transform:uppercase;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:44px}
+.ticker span::after{content:"";width:14px;height:14px;background:#0e0706;rotate:45deg}
+
+/* números */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(72px,9vw,110px)}
+.stats div{background:#140907;padding:clamp(22px,3vw,36px) 18px;text-align:center}
+.stats strong{display:block;font:900 clamp(40px,6vw,76px)/1 var(--d);color:var(--gold);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:15px}
+
+/* ferida */
+.pain-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,90px);align-items:center}
+.pain ul{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:12px}
+.pain li{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:18px;transition:transform .5s var(--ease),border-color .3s}
+.pain li:hover{border-color:#e0231f66;transform:translateX(6px)}
+.pain li svg{flex:none;width:26px;height:26px;color:var(--red);margin-top:1px}
+.pain li svg path{stroke-dasharray:20;stroke-dashoffset:0}
+.pain figure{margin:0;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -20px #000}
+.pain figure img{width:100%;scale:1.12}
+
+/* frase que acende */
+.statement{min-height:100svh;display:flex;align-items:center;background:radial-gradient(80% 60% at 50% 50%,#2a0907,#0e0706 70%)}
+.statement .wrap{width:100%}
+.statement p.big{font:900 clamp(46px,8.2vw,124px)/.95 var(--d);text-transform:uppercase;max-width:11em}
+.statement .w{opacity:.2}
+.statement .w.r{color:var(--red)}
+.statement .sub{color:#ece3d8}
+
+/* galeria */
+.results{background:linear-gradient(#0e0706,#160806 40%,#0e0706)}
+.res-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.res-head .sub{max-width:28em}
+.track-wrap{margin-top:clamp(36px,5vw,56px);overflow:hidden}
+.track{display:flex;gap:22px;padding:0 max(5vw,18px);width:max-content}
+.ba{flex:none;width:clamp(280px,32vw,430px);margin:0;position:relative;background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ba .pic{position:relative;overflow:hidden}
+.ba img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ba:hover img{transform:scale(1.05)}
+.ba .split{position:absolute;inset:0 auto 0 50%;width:3px;margin-left:-1.5px;background:var(--gold);box-shadow:0 0 18px var(--gold)}
+.ba .tags{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between}
+.ba .tags span{background:#000c;color:#fff;font:700 13px/1 Barlow,sans-serif;padding:7px 10px;border-radius:5px}
+.ba .tags span+span{background:var(--red)}
+.ba figcaption{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font:900 34px/1 var(--d);text-transform:uppercase}
+.ba figcaption small{font:600 14px/1.2 Barlow,sans-serif;color:var(--muted);text-transform:none}
+.ba.end{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:34px;background:var(--red);border:0}
+.ba.end h3{font-size:clamp(40px,4vw,56px)}
+.ba.end p{color:#fff1ee}
+.disclaimer{margin-top:22px;font-size:14px;color:var(--muted);max-width:60em}
+
+/* DMs */
+.chat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:clamp(36px,5vw,56px);align-items:start}
+.dm{background:#fbfaf8;color:#111;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 60px -20px #000c}
+.dm:nth-child(2){margin-top:46px}.dm:nth-child(4){margin-top:46px}
+.dm .who{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.dm .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;font-weight:700}
+.dm .who small{display:block;color:#777;font-weight:400;font-size:13px}
+.bubble{background:#efefef;border-radius:20px;padding:12px 16px;font-size:16px;line-height:1.45;max-width:94%}
+.bubble+.bubble{margin-top:-6px}
+.reply{align-self:flex-end;background:#6c4ef5;color:#fff;border-radius:20px;padding:10px 16px;font-size:15px}
+
+/* brutal */
+.brutal{overflow:hidden}
+.brutal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.brutal .pic{border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -20px #000;clip-path:inset(0 0 0 0 round 14px)}
+.brutal .pic img{scale:1.2}
+
+/* oferta */
+.offer{background:radial-gradient(90% 60% at 50% 0%,#3d0a08,#0e0706 70%)}
+.offer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(32px,6vw,80px);align-items:start}
+.offer ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:16px}
+.offer li{display:flex;gap:14px;font-size:18px}
+.offer li svg{flex:none;width:26px;height:26px;color:var(--gold);margin-top:1px}
+.offer li b{display:block}
+.offer li span{color:var(--muted);font-size:15px}
+.sprite{margin-top:34px;border-radius:14px;overflow:hidden;aspect-ratio:3/4;max-width:360px;background:#1b0b09;position:relative}
+.sprite canvas{width:100%;height:100%;object-fit:cover}
+.sprite p{position:absolute;inset:auto 0 0;padding:16px;font:900 22px/1 var(--d);text-transform:uppercase;background:linear-gradient(transparent,#0e0706)}
+.card{position:sticky;top:100px;background:linear-gradient(160deg,#2c0f0b,#150806);border:1px solid #ecbb5f55;border-radius:18px;padding:clamp(26px,3.4vw,40px);text-align:center;box-shadow:0 40px 90px -20px #000;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.card .coin{margin:-90px auto 10px}
+.card h3{font-size:clamp(38px,4.2vw,52px)}
+.card h3 small{display:block;font:600 15px/1.3 Barlow,sans-serif;color:var(--muted);text-transform:none;margin-top:8px}
+.from{margin-top:22px;color:var(--muted)}
+.from s{color:#ece3d8}
+.big{font:900 clamp(76px,10vw,112px)/1 var(--d);color:var(--gold);margin:4px 0 0;white-space:nowrap;text-shadow:0 0 40px #ecbb5f44}
+.big sup{font-size:.3em;vertical-align:1.2em;margin-right:6px}
+.cash{font-size:19px;font-weight:700}
+.cash+small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.card .btn{width:100%;margin-top:26px;font-size:24px;min-height:68px}
+.timer{margin-top:22px;display:flex;justify-content:center;gap:8px}
+.timer div{min-width:66px;padding:10px 6px;background:#0e0706;border:1px solid var(--line);border-radius:8px}
+.timer b{display:block;font:900 32px/1 var(--d);font-variant-numeric:tabular-nums}
+.timer span{font-size:12px;color:var(--muted)}
+.card .note{margin-top:20px;color:var(--muted);font-size:14px}
+
+/* santiago */
+.coach-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.coach .pic{border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -20px #000;max-width:460px}
+.coach .pic img{width:100%}
+.coach p{margin-top:18px;font-size:18px;color:#ece3d8}
+
+/* dúvidas */
+.faq .wrap{max-width:900px}
+.faq h2{margin-bottom:30px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:700;font-size:19px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);position:relative;transition:rotate .4s var(--ease),background-color .2s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--red)}
+summary i::after{rotate:90deg}
+details[open] summary i{rotate:45deg;background:#e0231f22}
+details p{padding:0 0 22px;color:var(--muted)}
+
+/* final */
+.final{background:var(--red);text-align:center;overflow:hidden}
+.final .coin{margin:0 auto 26px}
+.final h2{font-size:clamp(48px,9vw,128px);max-width:12ch;margin:0 auto}
+.final .sub{margin:18px auto 0;color:#fff1ee}
+.final .cta-row{justify-content:center}
+.final .cta-row small{color:#ffe1dc}
+footer{padding:40px 0 120px;color:var(--muted);font-size:14px;text-align:center}
+
+.mbar{display:none}
+
+/* revelações (só com JS e motion ligado) */
+.js .rv{opacity:0;transform:translateY(28px);filter:blur(4px)}
+.js .rv-hero,.js .rv-coin{opacity:0}
+
+@media (max-width:900px){
+ .hero{align-items:flex-end}
+ .hero-img{width:100%;height:68svh;inset:0 0 auto 0}
+ .hero-img::after{background:linear-gradient(0deg,#0e0706 6%,transparent 60%),linear-gradient(180deg,#0e0706aa,transparent 25%)}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:48svh;padding-bottom:56px}
+ .hero-coin{position:absolute;right:max(5vw,18px);top:calc(48svh - 150px);margin:0}
+ .hero-coin .coin{--s:130px}
+ .scroll-cue{display:none}
+ .pain-grid,.brutal-grid,.offer-grid,.coach-grid{grid-template-columns:minmax(0,1fr)}
+ .pain figure{max-width:460px}
+ .card{position:relative;top:0;margin-top:70px}
+ .track-wrap{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .track-wrap::-webkit-scrollbar{display:none}
+ .ba{scroll-snap-align:center;width:min(82vw,400px)}
+}
+@media (max-width:600px){
+ body{font-size:16px}
+ .top .btn{display:none}
+ .hero .btn,.cta-row .btn{width:100%}
+ .stats strong{font-size:38px}
+ .stats span{font-size:13px}
+ .chat{grid-template-columns:minmax(0,1fr)}
+ .dm:nth-child(2),.dm:nth-child(4){margin-top:0}
+ .timer div{min-width:58px}
+ .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:45;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#0e0706f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
+ .mbar.on{transform:none}
+ .mbar small{display:block;color:var(--muted);font-size:12px}
+ .mbar b{font:900 24px/1 var(--d);color:var(--gold);white-space:nowrap}
+ .mbar .btn{min-height:50px;padding:10px 18px;font-size:19px;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+ .js .rv,.js .rv-hero,.js .rv-coin{opacity:1;transform:none;filter:none}
+ .btn,.btn::before,.mbar,.pain li,.ba img,.card,summary i{transition:none}
+ .tag i,.scroll-cue::after{animation:none}
+ .statement .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="brand" href="#topo">
+   <div class="coin mini" aria-hidden="true" data-coin><div class="spin"><div class="face front"></div><div class="face back"><span>BRUTO</span></div></div></div>
+   <span>Treino Anti Nutella<small>com Santiago Leão</small></span>
+  </a>
+  <a class="btn" data-cta href="#oferta">Quero entrar</a>
+ </div>
+</header>
+
+<main id="topo">
+<section class="hero" id="hero">
+ <div class="hero-img"><img src="assets/hero.webp" alt="Santiago Leão de braços cruzados na caverna, ao lado do leão guerreiro" width="1122" height="1402" fetchpriority="high"></div>
+ <canvas class="embers" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div>
+   <span class="tag rv-hero"><i></i>Método Bruto · 4 semanas</span>
+   <h1><span class="ln"><span>Chega de</span></span><span class="ln"><span>treininho de</span></span><span class="ln"><span><em>ursinho</em></span></span><span class="ln"><span><em>carinhoso.</em></span></span></h1>
+   <p class="lead rv-hero">Você vai pra academia, sua, cansa… e o espelho continua igual. O <b>Treino Anti Nutella</b> é o Método Bruto do Santiago Leão pra você parar de treinar no conforto e <b>começar a ver o corpo mudar</b>.</p>
+   <div class="cta-row rv-hero">
+    <a class="btn magnetic" data-cta href="#oferta">Quero o Treino Anti Nutella <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <small>Só em novembro: <b>12x de R$ 4,90</b> ou R$ 37,90</small>
+   </div>
+   <div class="proof rv-hero">
+    <div class="faces" aria-hidden="true"><img src="assets/ad-28kg.webp" alt=""><img src="assets/ad-34kg.webp" alt=""><img src="assets/ad-mar.webp" alt=""><img src="assets/ad-3meses.webp" alt=""></div>
+    <p><b>+15 mil vidas transformadas</b><br>pelo método do Santiago</p>
+   </div>
+  </div>
+  <div class="hero-coin rv-coin">
+   <div class="coin" aria-hidden="true" data-coin data-hero><div class="coin-glow"></div><div class="spin"><div class="face front"></div><div class="face back"><div><span>Método<br>Bruto</span><small>Anti Nutella</small></div></div></div></div>
+  </div>
+ </div>
+ <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="row"><span>Modo cavernoso</span><span>Treino raiz</span><span>Anti Nutella</span><span>Método Bruto</span><span>Com o Leão</span><span>Modo cavernoso</span><span>Treino raiz</span><span>Anti Nutella</span><span>Método Bruto</span><span>Com o Leão</span></div></div>
+
+<section class="band pain">
+ <div class="wrap">
+  <div class="pain-grid">
+   <div>
+    <h2 class="rv">Seja sincero <em>com você.</em></h2>
+    <ul>
+     <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Treina há meses e o corpo continua exatamente o mesmo.</li>
+     <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>A barriga não sai de jeito nenhum, e a camisa já não esconde.</li>
+     <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Na praia, tirar a camisa vira um drama.</li>
+     <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Começa na segunda, larga na quarta e promete de novo na outra segunda.</li>
+     <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Copia treino da internet e nem sabe por que está fazendo aquilo.</li>
+     <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Sem energia, sem disposição e sem aquela confiança de antes.</li>
+    </ul>
+    <div class="cta-row rv"><a class="btn magnetic" data-cta href="#oferta">Chega, quero mudar isso</a></div>
+   </div>
+   <figure class="rv"><img data-par="-6" src="assets/duvida.webp" alt="Santiago Leão com cara de dúvida na caverna" width="800" height="1065" loading="lazy"></figure>
+  </div>
+  <div class="stats">
+   <div class="rv"><strong data-count="545" data-suffix=" mil">0</strong><span>seguidores no Instagram</span></div>
+   <div class="rv"><strong data-count="15" data-prefix="+" data-suffix=" mil">0</strong><span>vidas transformadas</span></div>
+   <div class="rv"><strong data-count="10" data-prefix="+" data-suffix=" anos">0</strong><span>de experiência</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="statement" id="statement">
+ <div class="wrap">
+  <p class="big" data-words>Não é falta de esforço. É falta de <span class="r">direção.</span></p>
+  <p class="sub">Treino mole, sem método e no conforto dá resultado mole. O shape não é construído no conforto.</p>
+  <div class="cta-row"><a class="btn magnetic" data-cta href="#oferta">Quero direção</a></div>
+ </div>
+</section>
+
+<section class="band results" id="resultados">
+ <div class="wrap res-head">
+  <div>
+   <h2 class="rv">A sociedade não está <em>entendendo nada.</em></h2>
+   <p class="sub rv">Alunos que treinaram com o método do Santiago. Mesma pessoa, antes e depois.</p>
+  </div>
+ </div>
+ <div class="track-wrap">
+  <div class="track">
+   <figure class="ba"><div class="pic"><img src="assets/ad-28kg.webp" alt="Aluno de quimono antes e depois de perder 28 kg" width="588" height="588" loading="lazy"><span class="split" aria-hidden="true"></span><div class="tags"><span>Antes</span><span>Depois</span></div></div><figcaption>−28 kg <small>aluno do Leão</small></figcaption></figure>
+   <figure class="ba"><div class="pic"><img src="assets/ad-34kg.webp" alt="Aluno tatuado antes e depois de perder 34 kg" width="588" height="588" loading="lazy"><span class="split" aria-hidden="true"></span><div class="tags"><span>Antes</span><span>Depois</span></div></div><figcaption>−34 kg <small>aluno do Leão</small></figcaption></figure>
+   <figure class="ba"><div class="pic"><img src="assets/ad-3meses.webp" alt="Aluno antes e depois com abdômen definido na praia" width="588" height="588" loading="lazy"><span class="split" aria-hidden="true"></span><div class="tags"><span>Antes</span><span>Depois</span></div></div><figcaption>Shape novo <small>aluno do Leão</small></figcaption></figure>
+   <figure class="ba"><div class="pic"><img src="assets/ad-mar.webp" alt="Aluno na praia antes e depois de secar a barriga" width="588" height="588" loading="lazy"><span class="split" aria-hidden="true"></span><div class="tags"><span>Antes</span><span>Depois</span></div></div><figcaption>Barriga embora <small>aluno do Leão</small></figcaption></figure>
+   <figure class="ba"><div class="pic"><img src="assets/ad-academia.webp" alt="Aluno na praia e depois forte na academia" width="588" height="588" loading="lazy"><span class="split" aria-hidden="true"></span><div class="tags"><span>Antes</span><span>Depois</span></div></div><figcaption>Virou monstro <small>aluno do Leão</small></figcaption></figure>
+   <figure class="ba"><div class="pic"><img src="assets/ad-praia.webp" alt="Aluno antes e depois com abdômen trincado" width="580" height="578" loading="lazy"><span class="split" aria-hidden="true"></span><div class="tags"><span>Antes</span><span>Depois</span></div></div><figcaption>Trincado <small>aluno do Leão</small></figcaption></figure>
+   <div class="ba end"><h3>O próximo antes e depois é o seu.</h3><p>Entra na caverna e começa hoje.</p><a class="btn dark" data-cta href="#oferta">Quero meu resultado</a></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <p class="disclaimer">Resultados de alunos do Projeto Quantum, o acompanhamento do Santiago que deu origem ao Método Bruto, publicados no Instagram @personal_santiago_leao. Cada corpo responde de um jeito: resultado depende de constância, alimentação e do seu ponto de partida.</p>
+  <div class="cta-row"><a class="btn magnetic" data-cta href="#oferta">Quero ser o próximo</a></div>
+ </div>
+</section>
+
+<section class="band dms">
+ <div class="wrap">
+  <h2 class="rv">O que chega na <em>DM do Leão.</em></h2>
+  <p class="sub rv">Mensagens reais que o Santiago recebe dos seguidores e alunos.</p>
+  <div class="chat">
+   <article class="dm rv">
+    <div class="who"><span class="av" aria-hidden="true">R</span><span>Rodrigo Rodrigues<small>pelo Instagram</small></span></div>
+    <p class="bubble">Bom dia guerreiro, tua motivação me ajuda muito nos treinos diários. Perdi cerca de 20 kg e ganhei bastante massa magra, de forma orgânica. Obrigado, guerreiro supremo de Wakanda.</p>
+    <p class="reply">Tmj sempre, meu guerreiro</p>
+   </article>
+   <article class="dm rv">
+    <div class="who"><span class="av" aria-hidden="true">C</span><span>@silveiracami19<small>pelo Instagram</small></span></div>
+    <p class="bubble">Eu e meu marido estamos treinando e adoramos o seu jeito de trabalhar. Com bom humor e incentivando até mesmo a nós, que morremos de rir com seus vídeos!</p>
+    <p class="bubble">Obrigada por, mesmo virtualmente, nos ajudar no nosso novo estilo de vida!</p>
+   </article>
+   <article class="dm rv">
+    <div class="who"><span class="av" aria-hidden="true">J</span><span>Jhonatan Mateus<small>pelo Instagram</small></span></div>
+    <p class="bubble">Mano, voltei pra academia por tua causa. Tu é foda.</p>
+    <p class="bubble">Meu novo super-herói.</p>
+    <p class="reply">Obrigado, Deus abençoe</p>
+   </article>
+   <article class="dm rv">
+    <div class="who"><span class="av" aria-hidden="true">S</span><span>Seguidor<small>pelo Instagram</small></span></div>
+    <p class="bubble">Tava quase desistindo de tudo, mas graças a Deus, vendo teus vídeos, eu voltei minha rotina e voltei a treinar. Tua alegria é contagiante.</p>
+    <p class="reply">Deus abençoe, obrigado por tudo</p>
+   </article>
+  </div>
+  <div class="cta-row rv"><a class="btn magnetic" data-cta href="#oferta">Quero treinar com o Leão</a></div>
+ </div>
+</section>
+
+<section class="band brutal">
+ <div class="wrap brutal-grid">
+  <div class="pic rv"><img data-par="-8" src="assets/brutality.webp" alt="Arte Brutality: Santiago com a roupa Anti Nutella destruindo um urso de pelúcia" width="900" height="900" loading="lazy"></div>
+  <div>
+   <h2 class="rv">Dá adeus ao <em>treino fofo</em> e treina que nem homem raiz.</h2>
+   <p class="sub rv">Ferro, foco e disciplina. Quatro semanas de treino com começo, meio e fim, do jeito que o Santiago passa pros alunos dele.</p>
+   <div class="cta-row rv"><a class="btn magnetic" data-cta href="#oferta">Quero treinar raiz</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band offer" id="oferta">
+ <div class="wrap offer-grid">
+  <div>
+   <h2 class="rv">Entre na <em>caverna.</em></h2>
+   <ul>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b>Treino completo de 4 semanas</b><span>O Método Bruto, montado pelo Santiago</span></div></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b>Biblioteca do Santiago Leão</b><span>O conteúdo completo num lugar só</span></div></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b>Hábitos de treino, sono e recuperação</b><span>Pra sustentar energia e disposição</span></div></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b>Motivação diária com o Leão</b><span>Todo dia, junto com você</span></div></li>
+    <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><b>Grupo dos Homens Raiz</b><span>Acompanhamento durante a jornada</span></div></li>
+   </ul>
+   <div class="sprite rv" data-sprite="assets/training.webp" role="img" aria-label="Santiago e o leão treinando juntos com halteres na caverna"><p>Lado a lado com o Leão</p></div>
+  </div>
+  <div class="card rv" id="compra">
+   <div class="coin" style="--s:150px" aria-hidden="true" data-coin><div class="coin-glow"></div><div class="spin"><div class="face front"></div><div class="face back"><div><span>Método<br>Bruto</span></div></div></div></div>
+   <h3>Treino Anti Nutella<small>Método Bruto · protocolo completo</small></h3>
+   <p class="from">Valor de referência <s>R$ 247,00</s></p>
+   <p class="big"><sup>12x R$</sup>4,90</p>
+   <p class="cash">ou R$ 37,90 à vista</p>
+   <small>Total parcelado: R$ 58,80</small>
+   <a class="btn magnetic" data-cta href="#oferta">Quero entrar na caverna</a>
+   <div id="countdown">
+    <p class="note">A condição de novembro acaba em:</p>
+    <div class="timer"><div><b id="cd-d">0</b><span>dias</span></div><div><b id="cd-h">00</b><span>horas</span></div><div><b id="cd-m">00</b><span>min</span></div><div><b id="cd-s">00</b><span>seg</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band coach" id="santiago">
+ <div class="wrap coach-grid">
+  <div class="pic rv"><img src="assets/real.webp" alt="Santiago Leão segurando um pote de Nutella na academia" width="384" height="512" loading="lazy"></div>
+  <div>
+   <h2 class="rv">Quem é <em>Santiago Leão?</em></h2>
+   <p class="rv">Personal trainer há mais de 10 anos, pós-graduado em Bodybuilding Coaching e dono de um dos perfis de treino mais divertidos do Brasil: são 545 mil pessoas acompanhando o Leão no Instagram.</p>
+   <p class="rv">Pelo Projeto Quantum, mais de 15 mil vidas foram transformadas. O Treino Anti Nutella é a porta de entrada desse método: o mesmo jeito raiz de treinar, num protocolo de 4 semanas.</p>
+   <div class="cta-row rv"><a class="btn magnetic" data-cta href="#oferta">Quero treinar com o Leão</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band faq">
+ <div class="wrap">
+  <h2 class="rv">Ainda tem <em>dúvida?</em></h2>
+  <details class="rv"><summary>O que é o Treino Anti Nutella?<i aria-hidden="true"></i></summary><p>É o Método Bruto do Santiago Leão: um protocolo de treino de 4 semanas, com a biblioteca do Santiago, hábitos de sono e recuperação, motivação diária e o Grupo dos Homens Raiz.</p></details>
+  <details class="rv"><summary>Quanto custa e até quando vale?<i aria-hidden="true"></i></summary><p>Até 30 de novembro de 2026: 12x de R$ 4,90 (total de R$ 58,80) ou R$ 37,90 à vista.</p></details>
+  <details class="rv"><summary>Vou ficar igual aos alunos das fotos?<i aria-hidden="true"></i></summary><p>Sem enrolação: cada corpo responde de um jeito e o resultado vem da constância. O Treino Anti Nutella tira você do treino fofo e te dá método e rotina pra começar a ver o corpo responder.</p></details>
+  <details class="rv"><summary>Treinar bruto é ignorar meus limites?<i aria-hidden="true"></i></summary><p>Não. Bruto é compromisso, técnica e constância. Respeite sua condição física e, se tiver algum problema de saúde, procure orientação profissional antes de começar.</p></details>
+  <div class="cta-row rv"><a class="btn magnetic" data-cta href="#oferta">Tirei a dúvida, quero entrar</a></div>
+ </div>
+</section>
+
+<section class="band final">
+ <div class="wrap">
+  <div class="coin" style="--s:170px" aria-hidden="true" data-coin><div class="spin"><div class="face front"></div><div class="face back"><div><span>Método<br>Bruto</span></div></div></div></div>
+  <h2 class="rv">O shape não é construído no conforto.</h2>
+  <p class="sub rv">Daqui a 4 semanas você pode estar no mesmo lugar ou começando a virar o jogo. Por R$ 37,90, a escolha é sua.</p>
+  <div class="cta-row rv"><a class="btn dark magnetic" data-cta href="#oferta">Quero o Treino Anti Nutella</a><small>12x de R$ 4,90 · até 30/11</small></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">© 2026 Santiago Leão · Instagram @personal_santiago_leao<br>Resultados variam de pessoa pra pessoa. Respeite seus limites.</div>
+</footer>
+
+<div class="mbar" id="mbar">
+ <div><small>Treino Anti Nutella</small><b>12x R$ 4,90</b></div>
+ <a class="btn" data-cta href="#oferta" tabindex="-1">Quero entrar</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+ /* ===== CONFIGURAÇÃO =====
+    CHECKOUT_URL: quando o link da Cakto estiver pronto, cole aqui e todos os botões passam a ir pro checkout.
+    WHATSAPP: número do Santiago com 55 + DDD, só dígitos. */
+ const CHECKOUT_URL = '';
+ const WHATSAPP = '5521984558034';
+ const WHATSAPP_MSG = 'Fala, Leão! Quero entrar no Treino Anti Nutella.';
+ const DEADLINE = new Date('2026-11-30T23:59:59-03:00').getTime();
+
+ const target = CHECKOUT_URL || (WHATSAPP ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(WHATSAPP_MSG) : '');
+ document.querySelectorAll('[data-cta]').forEach(a => {
+  if (target) { a.href = target; a.target = '_blank'; a.rel = 'noopener'; }
+ });
+
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+ const hasGsap = !!(window.gsap && window.ScrollTrigger);
+
+ /* contagem regressiva */
+ const box = document.getElementById('countdown');
+ const pad = n => String(n).padStart(2, '0');
+ const set = (id, v) => { document.getElementById(id).textContent = v; };
+ const tick = () => {
+  const left = DEADLINE - Date.now();
+  if (left <= 0) { box.hidden = true; clearInterval(cdTimer); return; }
+  const t = Math.floor(left / 1000);
+  set('cd-d', Math.floor(t / 86400)); set('cd-h', pad(Math.floor(t % 86400 / 3600)));
+  set('cd-m', pad(Math.floor(t % 3600 / 60))); set('cd-s', pad(t % 60));
+ };
+ const cdTimer = setInterval(tick, 1000); tick();
+
+ /* moedas 3D: rodam sozinhas e aceleram com o scroll */
+ const coins = [...document.querySelectorAll('[data-coin]')].map(el => {
+  const spin = el.querySelector('.spin');
+  const s = parseFloat(getComputedStyle(el).getPropertyValue('--s')) || 280;
+  const t = s * .085, layers = s < 60 ? 6 : 16;
+  for (let i = 0; i < layers; i++) {
+   const r = document.createElement('div'); r.className = 'rim';
+   r.style.setProperty('--z', (-t / 2 + t * i / (layers - 1)).toFixed(2) + 'px');
+   spin.prepend(r);
+  }
+  return { el, spin, angle: Math.random() * 360, visible: true, tiltX: 8, tiltY: 0 };
+ });
+ const coinWatch = new IntersectionObserver(es => es.forEach(e => { const c = coins.find(c => c.el === e.target); if (c) c.visible = e.isIntersecting; }));
+ coins.forEach(c => coinWatch.observe(c.el));
+ let boost = 0;
+ const heroCoin = coins.find(c => c.el.hasAttribute('data-hero'));
+ if (heroCoin && finePointer && !reduced) {
+  addEventListener('pointermove', e => {
+   heroCoin.tiltX = 8 - (e.clientY / innerHeight - .5) * 24;
+   heroCoin.tiltY = (e.clientX / innerWidth - .5) * 30;
+  }, { passive: true });
+ }
+ let last = performance.now();
+ const spinLoop = now => {
+  const dt = Math.min(now - last, 50); last = now;
+  boost *= .92;
+  for (const c of coins) {
+   if (!c.visible) continue;
+   c.angle = (c.angle + dt * (0.045 + boost)) % 360;
+   c.spin.style.setProperty('--ry', (c.angle + c.tiltY).toFixed(2) + 'deg');
+   c.spin.style.setProperty('--rx', c.tiltX.toFixed(2) + 'deg');
+  }
+  requestAnimationFrame(spinLoop);
+ };
+ if (reduced) coins.forEach(c => c.spin.style.setProperty('--ry', '-18deg'));
+ else requestAnimationFrame(spinLoop);
+
+ /* brasas subindo no herói */
+ const cv = document.querySelector('.embers');
+ if (cv && !reduced) {
+  const ctx = cv.getContext('2d');
+  let w = 0, h = 0, on = true;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const size = () => { w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  const parts = Array.from({ length: innerWidth < 700 ? 28 : 60 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2.2 + .6, v: Math.random() * .0016 + .0006, s: Math.random() * 6.28, a: Math.random() * .6 + .3 }));
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(cv);
+  const draw = () => {
+   if (on) {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+     p.y -= p.v; p.s += .02; if (p.y < -.05) { p.y = 1.05; p.x = Math.random(); }
+     const x = (p.x + Math.sin(p.s) * .01) * w, y = p.y * h;
+     const g = ctx.createRadialGradient(x, y, 0, x, y, p.r * 4);
+     g.addColorStop(0, `rgba(255,${140 + (p.r * 30 | 0)},60,${p.a})`); g.addColorStop(1, 'rgba(224,35,31,0)');
+     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, p.r * 4, 0, 6.29); ctx.fill();
+    }
+   }
+   requestAnimationFrame(draw);
+  };
+  draw();
+ }
+
+ /* sprite do treino com o leão */
+ const stage = document.querySelector('.sprite');
+ if (stage) {
+  const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true');
+  const g = c.getContext('2d');
+  const src = new Image(); let elapsed = 0, prev = 0, vis = false;
+  const frames = [0, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 0];
+  const paint = time => {
+   const fw = src.naturalWidth / 4, fh = src.naturalHeight / 2;
+   const pos = (time % 3400) / 3400 * frames.length, i = Math.floor(pos), b = pos - i;
+   const one = (f, al) => { g.globalAlpha = al; g.drawImage(src, (f % 4) * fw, Math.floor(f / 4) * fh, fw, fh, 0, 0, c.width, c.height); };
+   one(frames[i], 1); if (b > 0) one(frames[(i + 1) % frames.length], b); g.globalAlpha = 1;
+  };
+  const loop = now => { if (vis) { if (prev) elapsed += Math.min(now - prev, 80); prev = now; paint(elapsed); } else prev = 0; requestAnimationFrame(loop); };
+  src.onload = () => { c.width = src.naturalWidth / 4; c.height = src.naturalHeight / 2; paint(0); stage.prepend(c); if (!reduced) requestAnimationFrame(loop); };
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(stage);
+  src.src = stage.dataset.sprite;
+ }
+
+ /* barra fixa no celular e topo sólido */
+ const bar = document.getElementById('mbar'), top = document.getElementById('top');
+ const hero = document.getElementById('hero'), offer = document.getElementById('oferta');
+ let pastHero = false, atOffer = false;
+ const syncBar = () => bar.classList.toggle('on', pastHero && !atOffer);
+ const barWatch = new IntersectionObserver(es => {
+  for (const e of es) { if (e.target === hero) pastHero = !e.isIntersecting; if (e.target === offer) atOffer = e.isIntersecting; }
+  syncBar(); top.classList.toggle('solid', pastHero);
+ });
+ barWatch.observe(hero); barWatch.observe(offer);
+ addEventListener('scroll', () => top.classList.toggle('solid', scrollY > 40), { passive: true });
+
+ /* botões magnéticos */
+ if (finePointer && !reduced) {
+  document.querySelectorAll('.magnetic').forEach(b => {
+   b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+   b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+  const card = document.querySelector('.card');
+  if (card && innerWidth > 900) {
+   card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.transform = `perspective(1000px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`; });
+   card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  }
+ }
+
+ /* frase que acende palavra por palavra */
+ const big = document.querySelector('[data-words]');
+ const wrapWords = node => {
+  [...node.childNodes].forEach(n => {
+   if (n.nodeType === 3) {
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) frag.append(t); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.append(s); } });
+    n.replaceWith(frag);
+   } else if (n.classList && n.classList.contains('r')) { n.classList.add('w'); }
+  });
+ };
+ if (big) wrapWords(big);
+ const words = big ? [...big.querySelectorAll('.w')] : [];
+
+ /* sem GSAP ou com movimento reduzido: tudo aparece direto */
+ const showAll = () => { document.querySelectorAll('.rv,.rv-hero,.rv-coin').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; el.style.filter = 'none'; }); words.forEach(w => w.style.opacity = 1); };
+
+ const countUp = el => {
+  const end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+  if (reduced || !hasGsap) { el.textContent = pre + end + suf; return; }
+  const o = { v: 0 }; gsap.to(o, { v: end, duration: 1.8, ease: 'expo.out', onUpdate: () => { el.textContent = pre + Math.round(o.v) + suf; } });
+ };
+ const countWatch = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); countWatch.unobserve(e.target); } }), { threshold: .6 });
+ document.querySelectorAll('[data-count]').forEach(el => countWatch.observe(el));
+
+ if (!hasGsap || reduced) { showAll(); }
+ else {
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* scroll suave */
+  if (window.Lenis) {
+   const lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+   lenis.on('scroll', e => { ScrollTrigger.update(); boost = Math.min(Math.abs(e.velocity) * .02, .9); });
+   gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length > 1 && document.querySelector(id)) { e.preventDefault(); lenis.scrollTo(id, { offset: -72 }); } }));
+  } else addEventListener('scroll', () => { boost = .3; }, { passive: true });
+
+  /* barra de progresso */
+  gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+  /* entrada do herói */
+  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  tl.from('.hero-img', { scale: 1.18, opacity: 0, duration: 1.8 })
+    .from('.hero h1 .ln>span', { yPercent: 110, duration: 1.1, stagger: .09 }, .15)
+    .fromTo('.rv-hero', { opacity: 0, y: 24, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .9, stagger: .1 }, .55)
+    .fromTo('.rv-coin', { opacity: 0, y: -160, scale: .6 }, { opacity: 1, y: 0, scale: 1, duration: 1.4, ease: 'back.out(1.4)', onStart: () => { boost = 1.2; } }, .4)
+    .from('.top', { y: -80, opacity: 0, duration: .9 }, .5);
+
+  /* parallax do herói ao rolar */
+  gsap.to('.hero-img', { yPercent: 14, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero .wrap > div:first-child', { y: -90, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* faixa corrida com velocidade do scroll */
+  const row = document.querySelector('.ticker .row');
+  let tx = 0, dir = -1;
+  gsap.ticker.add(() => { tx += dir * (1.1 + boost * 10); const half = row.scrollWidth / 2; if (tx <= -half) tx += half; if (tx > 0) tx -= half; row.style.transform = `translateX(${tx}px)`; });
+  ScrollTrigger.create({ onUpdate: s => { dir = s.direction === 1 ? -1 : 1; } });
+
+  /* revelações */
+  ScrollTrigger.batch('.rv', {
+   start: 'top 88%', once: true,
+   onEnter: els => gsap.to(els, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: 'expo.out', stagger: .1 })
+  });
+  gsap.utils.toArray('.pain li svg path').forEach(p => gsap.from(p, { strokeDashoffset: 20, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 85%' } }));
+
+  /* parallax de imagens */
+  gsap.utils.toArray('[data-par]').forEach(img => gsap.fromTo(img, { yPercent: -+img.dataset.par }, { yPercent: +img.dataset.par, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  gsap.fromTo('.brutal .pic', { clipPath: 'inset(18% 18% 18% 18% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: { trigger: '.brutal', start: 'top 85%', end: 'center 60%', scrub: true } });
+
+  const mm = gsap.matchMedia();
+
+  /* frase que acende: fixa no desktop, rola no celular */
+  mm.add('(min-width: 901px)', () => {
+   gsap.to(words, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top top', end: '+=120%', scrub: true, pin: true } });
+  });
+  mm.add('(max-width: 900px)', () => {
+   gsap.to(words, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.statement .big', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  });
+
+  /* galeria horizontal fixa no desktop */
+  mm.add('(min-width: 901px)', () => {
+   const track = document.querySelector('.track');
+   const dist = () => track.scrollWidth - innerWidth;
+   gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.track-wrap', start: 'center center', end: () => '+=' + dist(), scrub: .6, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+  });
+  gsap.utils.toArray('.ba .split').forEach(s => gsap.from(s, { scaleY: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 90%' } }));
+
+  /* DMs chegando com leve rotação */
+  gsap.utils.toArray('.dm').forEach((d, i) => gsap.fromTo(d, { rotate: i % 2 ? 4 : -4 }, { rotate: 0, ease: 'none', scrollTrigger: { trigger: d, start: 'top bottom', end: 'top 55%', scrub: true } }));
+
+  /* moeda final cai girando */
+  gsap.from('.final .coin', { y: -120, opacity: 0, duration: 1.4, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.final', start: 'top 75%', onEnter: () => { boost = 1.4; } } });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+ }
+}
+</script>
+</body>
+</html>
